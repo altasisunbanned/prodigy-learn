@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>School Fun Portal</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #e2e8f0;
+    text-align: center;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    color: #1e293b;
+    margin-top: 20px;
+    font-size: 2.2em;
+    transition: color 0.3s;
+  }
+
+  h1:hover {
+    color: #0f172a;
+  }
+
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .game-box {
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .game-box:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  h2 {
+    font-size: 1.3em;
+    color: #334155;
+    margin-bottom: 15px;
+  }
+
+  button {
+    padding: 10px 22px;
+    font-size: 1em;
+    border-radius: 8px;
+    border: none;
+    background: #4ade80;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  button:hover {
+    background: #22c55e;
+    transform: scale(1.05);
+  }
+
+  /* Fullscreen modal with fade */
+  #gameModal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  #gameModal.show {
+    display: flex;
+    opacity: 1;
+  }
+
+  #gameModal iframe {
+    width: 100%; height: 100%; border: none;
+    border-radius: 8px;
+  }
+
+  #closeBtn {
+    position: absolute; top: 15px; right: 25px;
+    font-size: 28px; color: white;
+    background: rgba(0,0,0,0.3);
+    border: none; cursor: pointer; border-radius: 50%;
+    width: 45px; height: 45px;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  #closeBtn:hover {
+    background: rgba(0,0,0,0.6);
+    transform: scale(1.1);
+  }
+
+  /* Settings bar */
+  #settingsBar {
+    position: fixed;
+    top: 15px; right: 15px;
+    background: #1e293b;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 1000;
+    transition: background 0.3s;
+  }
+
+  #settingsBar:hover {
+    background: #0f172a;
+  }
+
+  #settingsMenu {
+    display: none;
+    position: fixed;
+    top: 55px; right: 15px;
+    background: #334155;
+    color: white;
+    border-radius: 8px;
+    padding: 10px;
+    z-index: 1000;
+    min-width: 140px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    transform: translateY(-10px);
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  #settingsMenu.show {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  #settingsMenu button {
+    display: block;
+    margin: 5px 0;
+    width: 100%;
+    background: #475569;
+    border-radius: 6px;
+    transition: background 0.3s;
+  }
+
+  #settingsMenu button:hover {
+    background: #64748b;
+  }
+</style>
+</head>
+<body>
+
+<h1>School Fun Portal</h1>
+<p>Click a game to play fullscreen!</p>
+
+<!-- Settings Bar -->
+<div id="settingsBar" onclick="toggleSettings()">⚙ Settings</div>
+<div id="settingsMenu">
+  <button onclick="cloakScreen()">Cloak</button>
+</div>
+
+<div class="game-grid">
+  <div class="game-box">
+    <h2>Slither.io</h2>
+    <button onclick="openGame('https://slither.io/')">Play Slither.io</button>
+  </div>
+
+  <div class="game-box">
+    <h2>Paper.io</h2>
+    <button onclick="openGame('https://paper-io.com/')">Play Paper.io</button>
+  </div>
+
+  <div class="game-box">
+    <h2>Venge.io</h2>
+    <button onclick="openGame('https://venge.io/')">Play Venge.io</button>
+  </div>
+
+  <div class="game-box">
+    <h2>ShellShock.io</h2>
+    <button onclick="openGame('https://shellshock.io/')">Play ShellShock.io</button>
+  </div>
+
+  <div class="game-box">
+    <h2>Minecraft</h2>
+    <button onclick="openGame('https://minecraftforfreex.com/eaglercraft')">Play Minecraft</button>
+  </div>
+
+  <div class="game-box">
+    <h2>Retro Bowl</h2>
+    <button onclick="openGame('https://retrobowlgame.io')">Play Retro Bowl</button>
+  </div>
+
+  <div class="game-box">
+    <h2>Friday Night Funkin'</h2>
+    <button onclick="openGame('https://friday-nightfunkin.io')">Play Friday Night Funkin'</button>
+  </div>
+
+  <div class="game-box">
+    <h2>Subway Surfers Online</h2>
+    <button onclick="openGame('https://subwaysurfersonline.io')">Play Subway Surfers Online</button>
+  </div>
+</div>
+
+<!-- Fullscreen modal -->
+<div id="gameModal">
+  <button id="closeBtn" onclick="closeGame()">✖</button>
+  <iframe id="gameFrame" sandbox="allow-scripts allow-same-origin"></iframe>
+</div>
+
+<script>
+function openGame(url) {
+  const modal = document.getElementById('gameModal');
+  const iframe = document.getElementById('gameFrame');
+  iframe.src = url;
+  modal.classList.add('show');
+}
+
+function closeGame() {
+  const modal = document.getElementById('gameModal');
+  const iframe = document.getElementById('gameFrame');
+  iframe.src = '';
+  modal.classList.remove('show');
+}
+
+function toggleSettings() {
+  const menu = document.getElementById('settingsMenu');
+  menu.classList.toggle('show');
+}
+
+// Cloak function: closes game and opens Gmail
+function cloakScreen() {
+  closeGame();
+  window.location.href = 'https://mail.google.com';
+}
+</script>
+
+</body>
+</html>
